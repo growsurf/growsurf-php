@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.25.0](https://github.com/growsurf/growsurf-php/compare/v1.24.1...v1.25.0) (2026-12-02)
+
+
+### Features
+
+* align campaign and participant models with the REST API ([24a4bac](https://github.com/growsurf/growsurf-php/commit/24a4baceddf9ae3577e234355523df9c81148799))
+
 ## [1.24.1](https://github.com/growsurf/growsurf-php/compare/v1.24.0...v1.24.1) (2026-11-27)
 
 
