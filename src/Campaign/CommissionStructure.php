@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Growsurf\Campaign;
 
+use Growsurf\Campaign\CommissionStructure\Duration;
 use Growsurf\Campaign\CommissionStructure\Event;
+use Growsurf\Campaign\CommissionStructure\IntroDuration;
 use Growsurf\Campaign\CommissionStructure\Type;
 use Growsurf\Core\Attributes\Optional;
 use Growsurf\Core\Concerns\SdkModel;
@@ -15,7 +17,7 @@ use Growsurf\Core\Contracts\BaseModel;
  *   amount?: int|null,
  *   amountISO?: string|null,
  *   approvalRequired?: bool|null,
- *   duration?: string|null,
+ *   duration?: Duration|value-of<Duration>|null,
  *   durationInMonths?: int|null,
  *   event?: Event|value-of<Event>|null,
  *   hasIntro?: bool|null,
@@ -23,7 +25,7 @@ use Growsurf\Core\Contracts\BaseModel;
  *   holdDuration?: int|null,
  *   introAmount?: int|null,
  *   introAmountISO?: string|null,
- *   introDuration?: string|null,
+ *   introDuration?: IntroDuration|value-of<IntroDuration>|null,
  *   introDurationInMonths?: int|null,
  *   introPercent?: float|null,
  *   introType?: string|null,
@@ -53,7 +55,14 @@ final class CommissionStructure implements BaseModel
     #[Optional(nullable: true)]
     public ?bool $approvalRequired;
 
-    #[Optional(nullable: true)]
+    /**
+     * How long commissions continue to be earned for a referred customer:
+     * `FOREVER`, `REPEATING`, or `ONCE`. Only applies when `event` is `SALE`.
+     * `null` for `CLICK` and `LEAD` commissions, which pay once per event.
+     *
+     * @var value-of<Duration>|null $duration
+     */
+    #[Optional(enum: Duration::class, nullable: true)]
     public ?string $duration;
 
     #[Optional(nullable: true)]
@@ -85,7 +94,12 @@ final class CommissionStructure implements BaseModel
     #[Optional(nullable: true)]
     public ?string $introAmountISO;
 
-    #[Optional(nullable: true)]
+    /**
+     * How long the introductory rate applies: `REPEATING` or `ONCE`.
+     *
+     * @var value-of<IntroDuration>|null $introDuration
+     */
+    #[Optional(enum: IntroDuration::class, nullable: true)]
     public ?string $introDuration;
 
     #[Optional(nullable: true)]
@@ -123,14 +137,16 @@ final class CommissionStructure implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param Duration|value-of<Duration>|null $duration
      * @param Event|value-of<Event>|null $event
+     * @param IntroDuration|value-of<IntroDuration>|null $introDuration
      * @param Type|value-of<Type>|null  $type
      */
     public static function with(
         ?int $amount = null,
         ?string $amountISO = null,
         ?bool $approvalRequired = null,
-        ?string $duration = null,
+        Duration|string|null $duration = null,
         ?int $durationInMonths = null,
         Event|string|null $event = null,
         ?bool $hasIntro = null,
@@ -138,7 +154,7 @@ final class CommissionStructure implements BaseModel
         ?int $holdDuration = null,
         ?int $introAmount = null,
         ?string $introAmountISO = null,
-        ?string $introDuration = null,
+        IntroDuration|string|null $introDuration = null,
         ?int $introDurationInMonths = null,
         ?float $introPercent = null,
         ?string $introType = null,
@@ -203,7 +219,8 @@ final class CommissionStructure implements BaseModel
         return $self;
     }
 
-    public function withDuration(?string $duration): self
+    /** @param Duration|value-of<Duration>|null $duration */
+    public function withDuration(Duration|string|null $duration): self
     {
         $self = clone $this;
         $self['duration'] = $duration;
@@ -268,7 +285,8 @@ final class CommissionStructure implements BaseModel
         return $self;
     }
 
-    public function withIntroDuration(?string $introDuration): self
+    /** @param IntroDuration|value-of<IntroDuration>|null $introDuration */
+    public function withIntroDuration(IntroDuration|string|null $introDuration): self
     {
         $self = clone $this;
         $self['introDuration'] = $introDuration;

@@ -31,6 +31,7 @@ use Growsurf\Core\Contracts\BaseModel;
  *   referralStatus?: \Growsurf\Campaign\Participant\ParticipantAddParams\ReferralStatus|value-of<\Growsurf\Campaign\Participant\ParticipantAddParams\ReferralStatus>,
  *   referredAt?: int|null,
  *   referredBy?: string,
+ *   usState?: string|null,
  * }
  */
 final class ParticipantAddParams implements BaseModel
@@ -111,6 +112,12 @@ final class ParticipantAddParams implements BaseModel
     public ?string $referredBy;
 
     /**
+     * The US state the person is in, as a two-letter code such as `FL`. Omit it or send `null` when unknown. A signup is refused with `STATE_RESTRICTED` when this state, or the state of the signup's location, is listed in `compliance.blockedUsStates`. Any other value is rejected with `400`.
+     */
+    #[Optional(nullable: true)]
+    public ?string $usState;
+
+    /**
      * `new ParticipantAddParams()` is missing required properties by the API.
      *
      * To enforce required parameters use
@@ -153,6 +160,7 @@ final class ParticipantAddParams implements BaseModel
         Language|string|null $language = null,
         ?int $referredAt = null,
         ?string $groupID = null,
+        ?string $usState = null,
     ): self {
         $self = new self;
 
@@ -170,6 +178,7 @@ final class ParticipantAddParams implements BaseModel
         null !== $referredAt && $self['referredAt'] = $referredAt;
         null !== $referredBy && $self['referredBy'] = $referredBy;
         null !== $groupID && $self['groupID'] = $groupID;
+        null !== $usState && $self['usState'] = $usState;
 
         return $self;
     }
@@ -305,6 +314,17 @@ final class ParticipantAddParams implements BaseModel
     {
         $self = clone $this;
         $self['groupID'] = $groupID;
+
+        return $self;
+    }
+
+    /**
+     * The US state the person is in, as a two-letter code such as `FL`. Omit it or send `null` when unknown. A signup is refused with `STATE_RESTRICTED` when this state, or the state of the signup's location, is listed in `compliance.blockedUsStates`. Any other value is rejected with `400`.
+     */
+    public function withUsState(?string $usState): self
+    {
+        $self = clone $this;
+        $self['usState'] = $usState;
 
         return $self;
     }

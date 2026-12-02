@@ -29,6 +29,7 @@ use Growsurf\Core\Contracts\BaseModel;
  *   referralStatus?: ReferralStatus|value-of<ReferralStatus>,
  *   referredAt?: int|null,
  *   referredBy?: string,
+ *   usState?: string|null,
  * }
  */
 final class CampaignCreateMobileParticipantTokenParams implements BaseModel
@@ -97,6 +98,12 @@ final class CampaignCreateMobileParticipantTokenParams implements BaseModel
     public ?string $referredBy;
 
     /**
+     * The US state the person is in, as a two-letter code such as `FL`. Omit it or send `null` when unknown. A signup is refused with `STATE_RESTRICTED` when this state, or the state of the signup's location, is listed in `compliance.blockedUsStates`. Any other value is rejected with `400`.
+     */
+    #[Optional(nullable: true)]
+    public ?string $usState;
+
+    /**
      * `new CampaignCreateMobileParticipantTokenParams()` is missing required properties by the API.
      *
      * To enforce required parameters use
@@ -137,6 +144,7 @@ final class CampaignCreateMobileParticipantTokenParams implements BaseModel
         ?string $referredBy = null,
         Language|string|null $language = null,
         ?int $referredAt = null,
+        ?string $usState = null,
     ): self {
         $self = new self;
 
@@ -153,6 +161,7 @@ final class CampaignCreateMobileParticipantTokenParams implements BaseModel
         null !== $referralStatus && $self['referralStatus'] = $referralStatus;
         null !== $referredAt && $self['referredAt'] = $referredAt;
         null !== $referredBy && $self['referredBy'] = $referredBy;
+        null !== $usState && $self['usState'] = $usState;
 
         return $self;
     }
@@ -275,6 +284,17 @@ final class CampaignCreateMobileParticipantTokenParams implements BaseModel
     {
         $self = clone $this;
         $self['referredBy'] = $referredBy;
+
+        return $self;
+    }
+
+    /**
+     * The US state the person is in, as a two-letter code such as `FL`. Omit it or send `null` when unknown. A signup is refused with `STATE_RESTRICTED` when this state, or the state of the signup's location, is listed in `compliance.blockedUsStates`. Any other value is rejected with `400`.
+     */
+    public function withUsState(?string $usState): self
+    {
+        $self = clone $this;
+        $self['usState'] = $usState;
 
         return $self;
     }
