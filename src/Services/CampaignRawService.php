@@ -220,7 +220,7 @@ final class CampaignRawService implements CampaignRawContract
     /**
      * @api
      *
-     * Renders the program's current saved configuration into two preview images: the referrer window a participant sees, and the referred-friend experience. Use them to show a person what the draft looks like before anything launches. The images render GrowSurf's own preview, not the program's installed website, so they do not prove an installation. Each `url` is private and stops working at `expiresAt`; capture again when you need a fresh view. Only the account owner's credential can capture screenshots, and the endpoint takes no request body.
+     * Renders the program's current saved configuration into two preview images: what a participant sees when they share, and what a referred friend sees. When the program uses GrowSurf-hosted pages, the images show those pages. Otherwise they show the GrowSurf window and the referred-friend experience on a sample page. If a hosted page cannot be loaded, that image shows the sample page instead. Use them to show a person what the draft looks like before anything launches. The images do not show the program's installed website, so they do not prove an installation. Each `url` is private and stops working at `expiresAt`; capture again when you need a fresh view. Only the account owner's credential can capture screenshots, and the endpoint takes no request body.
      *
      * @param string $id growSurf program ID
      * @param RequestOpts|null $requestOptions
@@ -261,6 +261,7 @@ final class CampaignRawService implements CampaignRawContract
      *   referralStatus?: ReferralStatus|value-of<ReferralStatus>,
      *   referredAt?: int|null,
      *   referredBy?: string,
+     *   usState?: string|null,
      * }|CampaignCreateMobileParticipantTokenParams $params
      * @param RequestOpts|null $requestOptions
      *

@@ -244,6 +244,7 @@ final class ParticipantService implements ParticipantContract
      * @param Language|value-of<Language> $language The language of the participant's portal and program emails. Stored when it is one of the program's languages. A regional tag maps to its language (for example, `fr-BE` is stored as `fr`). Any other value is ignored and the program's base language applies. Applied only when this request creates the participant.
      * @param int $referredAt When the participant was referred, in Unix milliseconds. Used only with a valid `referredBy`. If you omit `referralStatus`, GrowSurf compares this time with the program's referral credit window to set it. Defaults to the time of the request.
      * @param string|null $groupID Places the new participant in this group (`grp_…`). This is a manual placement, so the groups' email and domain rules do not apply to them. Applied only when this request creates the participant. `null` omits the field; use `addWithParams()` to place the participant in Default explicitly.
+     * @param string|null $usState The US state the person is in, as a two-letter code such as `FL`. Omit it or send `null` when unknown. A signup is refused with `STATE_RESTRICTED` when this state, or the state of the signup's location, is listed in `compliance.blockedUsStates`. Any other value is rejected with `400`.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -265,6 +266,7 @@ final class ParticipantService implements ParticipantContract
         Language|string|null $language = null,
         ?int $referredAt = null,
         ?string $groupID = null,
+        ?string $usState = null,
     ): Participant {
         $params = Util::removeNulls(
             [
@@ -281,6 +283,7 @@ final class ParticipantService implements ParticipantContract
                 'referralStatus' => $referralStatus,
                 'referredAt' => $referredAt,
                 'referredBy' => $referredBy,
+                'usState' => $usState,
             ],
         );
 

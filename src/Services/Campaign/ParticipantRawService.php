@@ -268,6 +268,7 @@ final class ParticipantRawService implements ParticipantRawContract
      *   referralStatus?: ParticipantAddParams\ReferralStatus|value-of<ParticipantAddParams\ReferralStatus>,
      *   referredAt?: int|null,
      *   referredBy?: string,
+     *   usState?: string|null,
      * }|ParticipantAddParams $params
      * @param RequestOpts|null $requestOptions
      *
