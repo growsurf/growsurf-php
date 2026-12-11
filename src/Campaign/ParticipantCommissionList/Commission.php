@@ -8,7 +8,7 @@ use Growsurf\Campaign\CommissionEvent;
 use Growsurf\Campaign\ParticipantCommissionList\Commission\Status;
 use Growsurf\Core\Attributes\Optional;
 use Growsurf\Core\Attributes\Required;
-use Growsurf\Core\Concerns\SdkModel;
+use Growsurf\Core\Concerns\InitializesOptionalResponseFields;
 use Growsurf\Core\Contracts\BaseModel;
 
 /**
@@ -38,8 +38,8 @@ use Growsurf\Core\Contracts\BaseModel;
  */
 final class Commission implements BaseModel
 {
-    /** @use SdkModel<CommissionShape> */
-    use SdkModel;
+    /** @use InitializesOptionalResponseFields<CommissionShape> */
+    use InitializesOptionalResponseFields;
 
     #[Required]
     public string $id;
@@ -77,7 +77,7 @@ final class Commission implements BaseModel
     #[Optional(nullable: true)]
     public ?int $amountInCampaignCurrency;
 
-    #[Optional]
+    #[Optional(nullable: true)]
     public ?int $approvedAt;
 
     #[Optional(nullable: true)]
@@ -86,7 +86,7 @@ final class Commission implements BaseModel
     #[Optional(nullable: true)]
     public ?float $exchangeRate;
 
-    #[Optional]
+    #[Optional(nullable: true)]
     public ?int $exchangeRateAt;
 
     #[Optional(nullable: true)]
@@ -95,16 +95,16 @@ final class Commission implements BaseModel
     #[Optional(nullable: true)]
     public ?int $holdDuration;
 
-    #[Optional]
+    #[Optional(nullable: true)]
     public ?int $paidAt;
 
-    #[Optional]
+    #[Optional(nullable: true)]
     public ?int $payoutQueuedAt;
 
     #[Optional(nullable: true)]
     public ?string $provider;
 
-    #[Optional]
+    #[Optional(nullable: true)]
     public ?int $reversedAt;
 
     #[Optional(nullable: true)]
@@ -292,7 +292,7 @@ final class Commission implements BaseModel
         return $self;
     }
 
-    public function withApprovedAt(int $approvedAt): self
+    public function withApprovedAt(?int $approvedAt): self
     {
         $self = clone $this;
         $self['approvedAt'] = $approvedAt;
@@ -316,7 +316,7 @@ final class Commission implements BaseModel
         return $self;
     }
 
-    public function withExchangeRateAt(int $exchangeRateAt): self
+    public function withExchangeRateAt(?int $exchangeRateAt): self
     {
         $self = clone $this;
         $self['exchangeRateAt'] = $exchangeRateAt;
@@ -340,7 +340,7 @@ final class Commission implements BaseModel
         return $self;
     }
 
-    public function withPaidAt(int $paidAt): self
+    public function withPaidAt(?int $paidAt): self
     {
         $self = clone $this;
         $self['paidAt'] = $paidAt;
@@ -348,7 +348,7 @@ final class Commission implements BaseModel
         return $self;
     }
 
-    public function withPayoutQueuedAt(int $payoutQueuedAt): self
+    public function withPayoutQueuedAt(?int $payoutQueuedAt): self
     {
         $self = clone $this;
         $self['payoutQueuedAt'] = $payoutQueuedAt;
@@ -364,7 +364,7 @@ final class Commission implements BaseModel
         return $self;
     }
 
-    public function withReversedAt(int $reversedAt): self
+    public function withReversedAt(?int $reversedAt): self
     {
         $self = clone $this;
         $self['reversedAt'] = $reversedAt;

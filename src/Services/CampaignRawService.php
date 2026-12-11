@@ -252,6 +252,7 @@ final class CampaignRawService implements CampaignRawContract
      *   email: string,
      *   fingerprint?: string,
      *   firstName?: string,
+     *   groupID?: string|null,
      *   ipAddress?: string,
      *   isAffiliate?: bool,
      *   language?: Language|value-of<Language>,

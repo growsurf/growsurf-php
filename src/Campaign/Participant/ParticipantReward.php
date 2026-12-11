@@ -9,7 +9,7 @@ use Growsurf\Campaign\Participant\ParticipantReward\AmountSource;
 use Growsurf\Campaign\Participant\ParticipantReward\Status;
 use Growsurf\Core\Attributes\Optional;
 use Growsurf\Core\Attributes\Required;
-use Growsurf\Core\Concerns\SdkModel;
+use Growsurf\Core\Concerns\InitializesOptionalResponseFields;
 use Growsurf\Core\Contracts\BaseModel;
 
 /**
@@ -38,8 +38,8 @@ use Growsurf\Core\Contracts\BaseModel;
  */
 final class ParticipantReward implements BaseModel
 {
-    /** @use SdkModel<ParticipantRewardShape> */
-    use SdkModel;
+    /** @use InitializesOptionalResponseFields<ParticipantRewardShape> */
+    use InitializesOptionalResponseFields;
 
     #[Required]
     public string $id;
@@ -74,7 +74,7 @@ final class ParticipantReward implements BaseModel
     #[Optional]
     public ?bool $approved;
 
-    #[Optional]
+    #[Optional(nullable: true)]
     public ?int $approvedAt;
 
     #[Optional(nullable: true)]
@@ -86,7 +86,7 @@ final class ParticipantReward implements BaseModel
     #[Optional(nullable: true)]
     public ?string $currencyISO;
 
-    #[Optional]
+    #[Optional(nullable: true)]
     public ?int $fulfilledAt;
 
     #[Optional]
@@ -245,7 +245,7 @@ final class ParticipantReward implements BaseModel
         return $self;
     }
 
-    public function withApprovedAt(int $approvedAt): self
+    public function withApprovedAt(?int $approvedAt): self
     {
         $self = clone $this;
         $self['approvedAt'] = $approvedAt;
@@ -276,7 +276,7 @@ final class ParticipantReward implements BaseModel
         return $self;
     }
 
-    public function withFulfilledAt(int $fulfilledAt): self
+    public function withFulfilledAt(?int $fulfilledAt): self
     {
         $self = clone $this;
         $self['fulfilledAt'] = $fulfilledAt;

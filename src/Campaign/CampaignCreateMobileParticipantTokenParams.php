@@ -20,6 +20,7 @@ use Growsurf\Core\Contracts\BaseModel;
  *   email: string,
  *   fingerprint?: string,
  *   firstName?: string,
+ *   groupID?: string|null,
  *   ipAddress?: string,
  *   isAffiliate?: bool,
  *   language?: \Growsurf\Campaign\Language|value-of<\Growsurf\Campaign\Language>,
@@ -46,6 +47,12 @@ final class CampaignCreateMobileParticipantTokenParams implements BaseModel
 
     #[Optional]
     public ?string $firstName;
+
+    /**
+     * Places the new participant in this group (`grp_…`), or in Default with `null`. This is a manual placement, so the groups' email and domain rules do not apply to them. Applied only when this request creates the participant; to move an existing participant, use Update participant. An ID that is not a group in this program returns `400` and adds no one.
+     */
+    #[Optional('groupId', nullable: true)]
+    public ?string $groupID;
 
     #[Optional]
     public ?string $ipAddress;
@@ -127,6 +134,7 @@ final class CampaignCreateMobileParticipantTokenParams implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param string|null $groupID `null` omits the field; call `withGroupID(null)` to send `null` and place the participant in Default
      * @param array<string,mixed>|null $metadata
      * @param ReferralStatus|value-of<ReferralStatus>|null $referralStatus
      * @param Language|value-of<Language>|null $language
@@ -145,6 +153,7 @@ final class CampaignCreateMobileParticipantTokenParams implements BaseModel
         Language|string|null $language = null,
         ?int $referredAt = null,
         ?string $usState = null,
+        ?string $groupID = null,
     ): self {
         $self = new self;
 
@@ -152,6 +161,7 @@ final class CampaignCreateMobileParticipantTokenParams implements BaseModel
 
         null !== $fingerprint && $self['fingerprint'] = $fingerprint;
         null !== $firstName && $self['firstName'] = $firstName;
+        null !== $groupID && $self['groupID'] = $groupID;
         null !== $ipAddress && $self['ipAddress'] = $ipAddress;
         null !== $isAffiliate && $self['isAffiliate'] = $isAffiliate;
         null !== $language && $self['language'] = $language;
@@ -186,6 +196,17 @@ final class CampaignCreateMobileParticipantTokenParams implements BaseModel
     {
         $self = clone $this;
         $self['firstName'] = $firstName;
+
+        return $self;
+    }
+
+    /**
+     * Places the new participant in this group (`grp_…`), or in Default with `null`. This is a manual placement, so the groups' email and domain rules do not apply to them. Applied only when this request creates the participant; to move an existing participant, use Update participant. An ID that is not a group in this program returns `400` and adds no one.
+     */
+    public function withGroupID(?string $groupID): self
+    {
+        $self = clone $this;
+        $self['groupID'] = $groupID;
 
         return $self;
     }

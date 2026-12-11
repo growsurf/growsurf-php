@@ -9,6 +9,7 @@ use Growsurf\Campaign\AffiliateApplication\RiskLevel;
 use Growsurf\Campaign\AffiliateApplicationAnswer;
 use Growsurf\Campaign\AffiliateApplicationAnswer\Type;
 use Growsurf\Campaign\AffiliateInvite;
+use Growsurf\Campaign\ParticipantPayoutList\Payout;
 use Growsurf\Core\Attributes\Optional;
 use Growsurf\Core\Attributes\Required;
 use Growsurf\Core\Conversion;
@@ -21,6 +22,30 @@ use PHPUnit\Framework\TestCase;
  */
 final class AffiliateNullabilityTest extends TestCase
 {
+    public function testUpcomingPayoutRoundTripsNullTimestamps(): void
+    {
+        $payload = [
+            'id' => 'ucpo_comm_single',
+            'participantId' => 'a',
+            'commissionIds' => ['comm_single'],
+            'status' => 'UPCOMING',
+            'amount' => 120,
+            'currencyISO' => 'USD',
+            'createdAt' => 1767225600000,
+            'exchangeRateAt' => null,
+            'queuedAt' => null,
+            'issuedAt' => null,
+            'failedAt' => null,
+            'reversedAt' => null,
+        ];
+
+        $payout = Conversion::coerce(Payout::class, value: $payload);
+        self::assertJsonStringEqualsJsonString(
+            json_encode($payload, JSON_THROW_ON_ERROR),
+            json_encode($payout, JSON_THROW_ON_ERROR),
+        );
+    }
+
     public function testAffiliateApplicationHydratesAndSetsExplicitNulls(): void
     {
         $payload = [

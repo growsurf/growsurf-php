@@ -16,7 +16,7 @@ use Growsurf\Core\Contracts\BaseModel;
  *   amount: int,
  *   commissionIDs: list<string>,
  *   createdAt: int,
- *   currencyISO: string,
+ *   currencyISO: string|null,
  *   participantID: string,
  *   status: Status|value-of<Status>,
  *   amountInCampaignCurrency?: int|null,
@@ -49,8 +49,8 @@ final class Payout implements BaseModel
     #[Required]
     public int $createdAt;
 
-    #[Required]
-    public string $currencyISO;
+    #[Required(nullable: true)]
+    public ?string $currencyISO;
 
     #[Required('participantId')]
     public string $participantID;
@@ -68,25 +68,25 @@ final class Payout implements BaseModel
     #[Optional(nullable: true)]
     public ?float $exchangeRate;
 
-    #[Optional]
+    #[Optional(nullable: true)]
     public ?int $exchangeRateAt;
 
-    #[Optional]
+    #[Optional(nullable: true)]
     public ?int $failedAt;
 
     #[Optional(nullable: true)]
     public ?string $fxError;
 
-    #[Optional]
+    #[Optional(nullable: true)]
     public ?int $issuedAt;
 
     #[Optional(nullable: true)]
     public ?string $provider;
 
-    #[Optional]
+    #[Optional(nullable: true)]
     public ?int $queuedAt;
 
-    #[Optional]
+    #[Optional(nullable: true)]
     public ?int $reversedAt;
 
     /**
@@ -136,7 +136,7 @@ final class Payout implements BaseModel
         int $amount,
         array $commissionIDs,
         int $createdAt,
-        string $currencyISO,
+        ?string $currencyISO,
         string $participantID,
         Status|string $status,
         ?int $amountInCampaignCurrency = null,
@@ -209,7 +209,7 @@ final class Payout implements BaseModel
         return $self;
     }
 
-    public function withCurrencyISO(string $currencyISO): self
+    public function withCurrencyISO(?string $currencyISO): self
     {
         $self = clone $this;
         $self['currencyISO'] = $currencyISO;
@@ -261,7 +261,7 @@ final class Payout implements BaseModel
         return $self;
     }
 
-    public function withExchangeRateAt(int $exchangeRateAt): self
+    public function withExchangeRateAt(?int $exchangeRateAt): self
     {
         $self = clone $this;
         $self['exchangeRateAt'] = $exchangeRateAt;
@@ -269,7 +269,7 @@ final class Payout implements BaseModel
         return $self;
     }
 
-    public function withFailedAt(int $failedAt): self
+    public function withFailedAt(?int $failedAt): self
     {
         $self = clone $this;
         $self['failedAt'] = $failedAt;
@@ -285,7 +285,7 @@ final class Payout implements BaseModel
         return $self;
     }
 
-    public function withIssuedAt(int $issuedAt): self
+    public function withIssuedAt(?int $issuedAt): self
     {
         $self = clone $this;
         $self['issuedAt'] = $issuedAt;
@@ -301,7 +301,7 @@ final class Payout implements BaseModel
         return $self;
     }
 
-    public function withQueuedAt(int $queuedAt): self
+    public function withQueuedAt(?int $queuedAt): self
     {
         $self = clone $this;
         $self['queuedAt'] = $queuedAt;
@@ -309,7 +309,7 @@ final class Payout implements BaseModel
         return $self;
     }
 
-    public function withReversedAt(int $reversedAt): self
+    public function withReversedAt(?int $reversedAt): self
     {
         $self = clone $this;
         $self['reversedAt'] = $reversedAt;

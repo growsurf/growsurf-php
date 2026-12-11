@@ -7,7 +7,7 @@ namespace Growsurf\Campaign\Participant\ParticipantBulkDeleteResponse;
 use Growsurf\Campaign\Participant\ParticipantBulkDeleteResponse\Result\Status;
 use Growsurf\Core\Attributes\Optional;
 use Growsurf\Core\Attributes\Required;
-use Growsurf\Core\Concerns\SdkModel;
+use Growsurf\Core\Concerns\InitializesOptionalResponseFields;
 use Growsurf\Core\Contracts\BaseModel;
 
 /**
@@ -22,8 +22,8 @@ use Growsurf\Core\Contracts\BaseModel;
  */
 final class Result implements BaseModel
 {
-    /** @use SdkModel<ResultShape> */
-    use SdkModel;
+    /** @use InitializesOptionalResponseFields<ResultShape> */
+    use InitializesOptionalResponseFields;
 
     /**
      * The submitted participant ID or email address, echoed back as received.
@@ -46,9 +46,9 @@ final class Result implements BaseModel
     public string $status;
 
     /**
-     * The resolved participant's email address. Present on `DELETED` rows.
+     * The resolved participant's email address. Present on `DELETED` rows. `null` when the participant has no stored email.
      */
-    #[Optional]
+    #[Optional(nullable: true)]
     public ?string $email;
 
     /**
@@ -146,9 +146,9 @@ final class Result implements BaseModel
     }
 
     /**
-     * The resolved participant's email address. Present on `DELETED` rows.
+     * The resolved participant's email address. Present on `DELETED` rows. `null` when the participant has no stored email.
      */
-    public function withEmail(string $email): self
+    public function withEmail(?string $email): self
     {
         $self = clone $this;
         $self['email'] = $email;

@@ -135,6 +135,7 @@ interface CampaignContract
      *
      * @param string $id growSurf program ID
      * @param array<string,mixed> $metadata shallow custom metadata object
+     * @param string|null $groupID Places the new participant in this group. For explicit Default placement, pass a model with `withGroupID(null)` to the raw service.
      * @param string $mobileInstanceID Optional app-install scoped identifier for native mobile anti-fraud. Recommended for mobile participant creation and mobile participant token flows. The official mobile SDKs generate this as a lowercase UUID.
      * @param ReferralStatus|value-of<ReferralStatus> $referralStatus
      * @param string $referredBy referrer participant ID or email address
@@ -163,6 +164,7 @@ interface CampaignContract
         Language|string|null $language = null,
         ?int $referredAt = null,
         ?string $usState = null,
+        ?string $groupID = null,
     ): CampaignNewMobileParticipantTokenResponse;
 
     /**
