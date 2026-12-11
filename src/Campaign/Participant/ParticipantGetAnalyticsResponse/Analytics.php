@@ -6,7 +6,7 @@ namespace Growsurf\Campaign\Participant\ParticipantGetAnalyticsResponse;
 
 use Growsurf\Campaign\CampaignGetAnalyticsResponse\StatusCounts\RewardStatus;
 use Growsurf\Core\Attributes\Optional;
-use Growsurf\Core\Concerns\SdkModel;
+use Growsurf\Core\Concerns\InitializesOptionalResponseFields;
 use Growsurf\Core\Contracts\BaseModel;
 
 /**
@@ -30,8 +30,8 @@ use Growsurf\Core\Contracts\BaseModel;
  */
 final class Analytics implements BaseModel
 {
-    /** @use SdkModel<AnalyticsShape> */
-    use SdkModel;
+    /** @use InitializesOptionalResponseFields<AnalyticsShape> */
+    use InitializesOptionalResponseFields;
 
     #[Optional]
     public ?string $currencyISO;

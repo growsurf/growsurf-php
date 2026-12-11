@@ -6,7 +6,7 @@ namespace Growsurf\Campaign\CampaignGetAnalyticsResponse;
 
 use Growsurf\Core\Attributes\Optional;
 use Growsurf\Core\Attributes\Required;
-use Growsurf\Core\Concerns\SdkModel;
+use Growsurf\Core\Concerns\InitializesOptionalResponseFields;
 use Growsurf\Core\Contracts\BaseModel;
 use Growsurf\EmailAnalytics;
 
@@ -21,8 +21,8 @@ use Growsurf\EmailAnalytics;
  */
 final class PreviousPeriod implements BaseModel
 {
-    /** @use SdkModel<PreviousPeriodShape> */
-    use SdkModel;
+    /** @use InitializesOptionalResponseFields<PreviousPeriodShape> */
+    use InitializesOptionalResponseFields;
 
     #[Required]
     public Analytics $analytics;

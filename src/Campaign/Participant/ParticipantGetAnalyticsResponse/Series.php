@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Growsurf\Campaign\Participant\ParticipantGetAnalyticsResponse;
 
 use Growsurf\Core\Attributes\Optional;
-use Growsurf\Core\Concerns\SdkModel;
+use Growsurf\Core\Concerns\InitializesOptionalResponseFields;
 use Growsurf\Core\Contracts\BaseModel;
 use Growsurf\EmailAnalytics\Counts;
 
@@ -49,8 +49,8 @@ use Growsurf\EmailAnalytics\Counts;
  */
 final class Series implements BaseModel
 {
-    /** @use SdkModel<SeriesShape> */
-    use SdkModel;
+    /** @use InitializesOptionalResponseFields<SeriesShape> */
+    use InitializesOptionalResponseFields;
 
     #[Optional]
     public ?int $androidNativeShares;
