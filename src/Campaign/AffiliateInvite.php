@@ -43,7 +43,7 @@ final class AffiliateInvite implements BaseModel
     /**
      * When the invite was created, in Unix milliseconds.
      */
-    #[Optional]
+    #[Optional(nullable: true)]
     public ?int $createdAt;
 
     /**
@@ -55,7 +55,7 @@ final class AffiliateInvite implements BaseModel
     /**
      * When the emailed accept link stops working, in Unix milliseconds.
      */
-    #[Optional]
+    #[Optional(nullable: true)]
     public ?int $expiresAt;
 
     /**
@@ -73,7 +73,7 @@ final class AffiliateInvite implements BaseModel
     /**
      * When the invite email was last sent, in Unix milliseconds.
      */
-    #[Optional]
+    #[Optional(nullable: true)]
     public ?int $lastSentAt;
 
     /**
@@ -155,7 +155,7 @@ final class AffiliateInvite implements BaseModel
     /**
      * When the invite was created, in Unix milliseconds.
      */
-    public function withCreatedAt(int $createdAt): self
+    public function withCreatedAt(?int $createdAt): self
     {
         $self = clone $this;
         $self['createdAt'] = $createdAt;
@@ -177,7 +177,7 @@ final class AffiliateInvite implements BaseModel
     /**
      * When the emailed accept link stops working, in Unix milliseconds.
      */
-    public function withExpiresAt(int $expiresAt): self
+    public function withExpiresAt(?int $expiresAt): self
     {
         $self = clone $this;
         $self['expiresAt'] = $expiresAt;
@@ -210,7 +210,7 @@ final class AffiliateInvite implements BaseModel
     /**
      * When the invite email was last sent, in Unix milliseconds.
      */
-    public function withLastSentAt(int $lastSentAt): self
+    public function withLastSentAt(?int $lastSentAt): self
     {
         $self = clone $this;
         $self['lastSentAt'] = $lastSentAt;
