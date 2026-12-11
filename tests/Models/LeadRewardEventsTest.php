@@ -19,6 +19,7 @@ use Growsurf\Core\Conversion;
 use Growsurf\ServiceContracts\Campaign\RewardsContract;
 use Growsurf\Services\Campaign\RewardsService;
 use PHPUnit\Framework\TestCase;
+use Tests\SerializationAssertions;
 
 /**
  * @internal
@@ -27,6 +28,8 @@ use PHPUnit\Framework\TestCase;
  */
 final class LeadRewardEventsTest extends TestCase
 {
+    use SerializationAssertions;
+
     public function testCampaignRewardModelsSerializeEvent(): void
     {
         $reward = Reward::with(
@@ -44,8 +47,8 @@ final class LeadRewardEventsTest extends TestCase
             event: RewardEvent::CONVERSION,
         );
 
-        self::assertSame('LEAD', $reward->jsonSerialize()['event']);
-        self::assertSame('CONVERSION', $embeddedReward->jsonSerialize()['event']);
+        self::assertSame('LEAD', self::serializedFields($reward)['event']);
+        self::assertSame('CONVERSION', self::serializedFields($embeddedReward)['event']);
     }
 
     public function testParamsAndCommissionSerializeEvent(): void
@@ -67,9 +70,9 @@ final class LeadRewardEventsTest extends TestCase
             status: 'PENDING',
         );
 
-        self::assertSame('LEAD', $create->jsonSerialize()['event']);
-        self::assertSame('CONVERSION', $update->jsonSerialize()['event']);
-        self::assertSame('LEAD', $commission->jsonSerialize()['event']);
+        self::assertSame('LEAD', self::serializedFields($create)['event']);
+        self::assertSame('CONVERSION', self::serializedFields($update)['event']);
+        self::assertSame('LEAD', self::serializedFields($commission)['event']);
     }
 
     public function testCancelledParticipantRewardHydrates(): void
@@ -86,7 +89,7 @@ final class LeadRewardEventsTest extends TestCase
         );
 
         self::assertInstanceOf(ParticipantReward::class, $reward);
-        self::assertSame('CANCELLED', $reward->jsonSerialize()['status']);
+        self::assertSame('CANCELLED', self::serializedFields($reward)['status']);
     }
 
     public function testParticipantRewardHydratesDeliveredAmount(): void
@@ -133,8 +136,8 @@ final class LeadRewardEventsTest extends TestCase
         );
 
         self::assertInstanceOf(CommissionStructure::class, $commissionStructure);
-        self::assertSame('CLICK', $commissionStructure->jsonSerialize()['event']);
-        self::assertSame('LEAD', $leadCommissionStructure->jsonSerialize()['event']);
+        self::assertSame('CLICK', self::serializedFields($commissionStructure)['event']);
+        self::assertSame('LEAD', self::serializedFields($leadCommissionStructure)['event']);
         self::assertNull($commissionStructure->withEvent(null)->event);
     }
 
@@ -202,8 +205,8 @@ final class LeadRewardEventsTest extends TestCase
         self::assertFalse($create->isUnlimited);
         self::assertFalse($update->isUnlimited);
         foreach ([$reward, $embeddedReward, $create, $update] as $model) {
-            self::assertArrayNotHasKey('imageIconKey', $model->jsonSerialize());
-            self::assertSame('GIFT_1', $model->withImageIconKey('GIFT_1')->jsonSerialize()['imageIconKey']);
+            self::assertArrayNotHasKey('imageIconKey', self::serializedFields($model));
+            self::assertSame('GIFT_1', self::serializedFields($model->withImageIconKey('GIFT_1'))['imageIconKey']);
         }
         self::assertSame('referred-1', $commission->referredID);
         self::assertSame('referrer-1', $commission->referrerID);

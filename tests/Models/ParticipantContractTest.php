@@ -12,6 +12,7 @@ use Growsurf\Campaign\ParticipantCommissionList\Commission;
 use Growsurf\Core\Conversion;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\SerializationAssertions;
 
 /**
  * @internal
@@ -20,6 +21,8 @@ use PHPUnit\Framework\TestCase;
  */
 final class ParticipantContractTest extends TestCase
 {
+    use SerializationAssertions;
+
     /**
      * @param class-string<Commission|ParticipantReward|Result> $modelClass
      * @param array<string, mixed> $row
@@ -33,12 +36,12 @@ final class ParticipantContractTest extends TestCase
         $omitted = Conversion::coerce($modelClass, value: $row);
         self::assertInstanceOf($modelClass, $omitted);
         self::assertNull($omitted->{$field});
-        self::assertArrayNotHasKey($field, $omitted->jsonSerialize());
+        self::assertArrayNotHasKey($field, self::serializedFields($omitted));
 
         $explicit = Conversion::coerce($modelClass, value: $row + [$field => null]);
         self::assertInstanceOf($modelClass, $explicit);
         self::assertNull($explicit->{$field});
-        $json = $explicit->jsonSerialize();
+        $json = self::serializedFields($explicit);
         self::assertArrayHasKey($field, $json);
         self::assertNull($json[$field]);
     }
@@ -77,7 +80,7 @@ final class ParticipantContractTest extends TestCase
         );
 
         self::assertInstanceOf(Participant::class, $participant);
-        self::assertArrayNotHasKey('shareUrl', $participant->jsonSerialize());
+        self::assertArrayNotHasKey('shareUrl', self::serializedFields($participant));
     }
 
     public function testMobileParticipantTokenAcceptsIsAffiliate(): void
@@ -88,6 +91,6 @@ final class ParticipantContractTest extends TestCase
         );
 
         self::assertTrue($params->isAffiliate);
-        self::assertTrue($params->jsonSerialize()['isAffiliate']);
+        self::assertTrue(self::serializedFields($params)['isAffiliate']);
     }
 }

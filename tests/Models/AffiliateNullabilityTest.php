@@ -14,6 +14,7 @@ use Growsurf\Core\Attributes\Optional;
 use Growsurf\Core\Attributes\Required;
 use Growsurf\Core\Conversion;
 use PHPUnit\Framework\TestCase;
+use Tests\SerializationAssertions;
 
 /**
  * @internal
@@ -22,6 +23,8 @@ use PHPUnit\Framework\TestCase;
  */
 final class AffiliateNullabilityTest extends TestCase
 {
+    use SerializationAssertions;
+
     public function testUpcomingPayoutRoundTripsNullTimestamps(): void
     {
         $payload = [
@@ -125,7 +128,7 @@ final class AffiliateNullabilityTest extends TestCase
             termsAcceptedAt: null,
         );
 
-        self::assertSame('LOW', $application->jsonSerialize()['riskLevel']);
+        self::assertSame('LOW', self::serializedFields($application)['riskLevel']);
     }
 
     public function testAffiliateApplicationAnswersUseSavedFormScalarTypes(): void
@@ -158,7 +161,7 @@ final class AffiliateNullabilityTest extends TestCase
         ];
 
         $serializedAnswers = array_map(
-            static fn (AffiliateApplicationAnswer $answer): array => $answer->jsonSerialize(),
+            static fn (AffiliateApplicationAnswer $answer): array => self::serializedFields($answer),
             $answers,
         );
 

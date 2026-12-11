@@ -44,6 +44,8 @@ trait SdkModel
      */
     public function __unserialize(array $data): void
     {
+        // Both response hydration and PHP unserialize() skip the constructor.
+        $this->initialize();
         foreach ($data as $key => $value) {
             // @phpstan-ignore-next-line argument.type
             $this->offsetSet($key, value: $value);
@@ -222,9 +224,9 @@ trait SdkModel
     /**
      * @internal
      *
-     * @return array<string, mixed>
+     * @return array<string, mixed>|\stdClass An empty model represents a JSON object.
      */
-    public function jsonSerialize(): array
+    public function jsonSerialize(): array|\stdClass
     {
         // @phpstan-ignore-next-line argument.type
         return Conversion::dump(self::converter(), value: $this->__serialize());

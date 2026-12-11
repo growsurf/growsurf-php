@@ -19,6 +19,8 @@ use PHPUnit\Framework\TestCase;
 #[CoversNothing]
 final class AnalyticsRewardStatusTest extends TestCase
 {
+    use SerializationAssertions;
+
     #[Test]
     public function itUsesTheSameThreeRewardBucketsForCampaignAndParticipantAnalytics(): void
     {
@@ -30,8 +32,8 @@ final class AnalyticsRewardStatusTest extends TestCase
             $rewardStatus->jsonSerialize(),
         );
         self::assertSame($rewardStatus, $analytics->rewardStatus);
-        self::assertArrayNotHasKey('pendingRewards', $analytics->jsonSerialize());
-        self::assertArrayNotHasKey('rewardsEarned', $analytics->jsonSerialize());
+        self::assertArrayNotHasKey('pendingRewards', self::serializedFields($analytics));
+        self::assertArrayNotHasKey('rewardsEarned', self::serializedFields($analytics));
     }
 
     #[Test]

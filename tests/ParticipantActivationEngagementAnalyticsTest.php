@@ -25,6 +25,8 @@ use Psr\Http\Message\ResponseInterface;
 #[CoversNothing]
 final class ParticipantActivationEngagementAnalyticsTest extends TestCase
 {
+    use SerializationAssertions;
+
     #[Test]
     public function itPreservesLegacyCallsAndSendsExactOptInQueries(): void
     {
@@ -63,7 +65,7 @@ final class ParticipantActivationEngagementAnalyticsTest extends TestCase
             include: 'activation,series',
         );
 
-        self::assertArrayNotHasKey('engagement', $legacy->jsonSerialize());
+        self::assertArrayNotHasKey('engagement', self::serializedFields($legacy));
         self::assertInstanceOf(CampaignEngagementAnalytics::class, $engagement->engagement);
         self::assertNull($engagement->engagement->coverageStartAt);
         self::assertSame('PARTIAL', $engagement->engagement->state);
@@ -79,13 +81,13 @@ final class ParticipantActivationEngagementAnalyticsTest extends TestCase
         self::assertNull($participantActivation->milestones->firstPortalViewedAt);
         self::assertArrayHasKey(
             'firstPortalViewedAt',
-            $participantActivation->milestones->jsonSerialize(),
+            self::serializedFields($participantActivation->milestones),
         );
         self::assertNotNull($participant->series);
         self::assertCount(1, $participant->series);
         $seriesPoint = $participant->series[0];
         self::assertNull($seriesPoint->portalViews);
-        self::assertArrayHasKey('portalViews', $seriesPoint->jsonSerialize());
+        self::assertArrayHasKey('portalViews', self::serializedFields($seriesPoint));
 
         $requests = $transporter->getRequests();
         self::assertCount(4, $requests);

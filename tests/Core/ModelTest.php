@@ -2,6 +2,7 @@
 
 namespace Tests\Core;
 
+use Growsurf\Campaign\RewardTaxValuation;
 use Growsurf\Core\Attributes\Optional;
 use Growsurf\Core\Attributes\Required;
 use Growsurf\Core\Concerns\SdkModel;
@@ -132,6 +133,27 @@ class ModelTest extends TestCase
             '{"name":"Bob","age_years":12,"owner":null}',
             json_encode($model)
         );
+    }
+
+    #[Test]
+    public function testHydratedOptionalPropertiesPreserveOmissionAndExplicitNull(): void
+    {
+        $data = ['name' => 'Bob', 'ageYears' => 12, 'owner' => null, 'nickname' => null];
+        $model = Dog::fromArray($data);
+        foreach ([$model, unserialize(serialize($model))] as $restored) {
+            self::assertInstanceOf(Dog::class, $restored);
+            self::assertNull($restored->friends);
+            self::assertFalse($restored->offsetExists('friends'));
+            self::assertNull($restored->nickname);
+            self::assertTrue($restored->offsetExists('nickname'));
+            self::assertSame('{"name":"Bob","age_years":12,"owner":null,"nickname":null}', json_encode($restored));
+        }
+    }
+
+    #[Test]
+    public function testEmptyModelSerializesAsAJsonObject(): void
+    {
+        self::assertSame('{}', json_encode(RewardTaxValuation::fromArray([]), JSON_THROW_ON_ERROR));
     }
 
     #[Test]
