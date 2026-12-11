@@ -14,6 +14,8 @@
     <testsuite name="default">
       <directory suffix=".php">./tests</directory>
       <exclude>./tests/UnsupportedMockTests.php</exclude>
+      <!-- Shared trait, not a test class; PHPUnit warns (exit 1) if it is scanned. -->
+      <exclude>./tests/SerializationAssertions.php</exclude>
     </testsuite>
   </testsuites>
 </phpunit>
