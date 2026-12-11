@@ -7,7 +7,7 @@ namespace Growsurf\Campaign;
 use Growsurf\Campaign\ReferralList\Referral;
 use Growsurf\Core\Attributes\Optional;
 use Growsurf\Core\Attributes\Required;
-use Growsurf\Core\Concerns\SdkModel;
+use Growsurf\Core\Concerns\InitializesOptionalResponseFields;
 use Growsurf\Core\Contracts\BaseModel;
 
 /**
@@ -23,8 +23,8 @@ use Growsurf\Core\Contracts\BaseModel;
  */
 final class ReferralList implements BaseModel
 {
-    /** @use SdkModel<ReferralListShape> */
-    use SdkModel;
+    /** @use InitializesOptionalResponseFields<ReferralListShape> */
+    use InitializesOptionalResponseFields;
 
     #[Required]
     public int $limit;

@@ -9,7 +9,7 @@ use Growsurf\Core\Concerns\SdkModel;
 use Growsurf\Core\Contracts\BaseModel;
 
 /**
- * Derived referral rates, each a ratio in the range 0–1 (0 when its denominator is 0). Present only when `include` contains `rates`.
+ * Referral rates can exceed 1. A rate is 0 when its denominator is 0. Present only when `include` contains `rates`.
  *
  * @phpstan-type RatesShape = array{
  *   participationRate?: float|null,

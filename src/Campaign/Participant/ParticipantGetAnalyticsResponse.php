@@ -9,7 +9,7 @@ use Growsurf\Campaign\Participant\ParticipantGetAnalyticsResponse\Ranks;
 use Growsurf\Campaign\Participant\ParticipantGetAnalyticsResponse\Series;
 use Growsurf\Core\Attributes\Optional;
 use Growsurf\Core\Attributes\Required;
-use Growsurf\Core\Concerns\SdkModel;
+use Growsurf\Core\Concerns\InitializesOptionalResponseFields;
 use Growsurf\Core\Contracts\BaseModel;
 use Growsurf\EmailAnalytics;
 
@@ -32,8 +32,8 @@ use Growsurf\EmailAnalytics;
  */
 final class ParticipantGetAnalyticsResponse implements BaseModel
 {
-    /** @use SdkModel<ParticipantGetAnalyticsResponseShape> */
-    use SdkModel;
+    /** @use InitializesOptionalResponseFields<ParticipantGetAnalyticsResponseShape> */
+    use InitializesOptionalResponseFields;
 
     #[Required]
     public Analytics $analytics;

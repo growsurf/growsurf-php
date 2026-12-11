@@ -12,7 +12,7 @@ use Growsurf\Campaign\RewardEvent;
 use Growsurf\Campaign\RewardTaxValuation;
 use Growsurf\Core\Attributes\Optional;
 use Growsurf\Core\Attributes\Required;
-use Growsurf\Core\Concerns\SdkModel;
+use Growsurf\Core\Concerns\InitializesOptionalResponseFields;
 use Growsurf\Core\Contracts\BaseModel;
 
 /**
@@ -49,8 +49,8 @@ use Growsurf\Core\Contracts\BaseModel;
  */
 final class Reward implements BaseModel
 {
-    /** @use SdkModel<RewardShape> */
-    use SdkModel;
+    /** @use InitializesOptionalResponseFields<RewardShape> */
+    use InitializesOptionalResponseFields;
 
     #[Required]
     public string $id;

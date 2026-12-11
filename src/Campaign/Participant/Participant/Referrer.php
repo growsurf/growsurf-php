@@ -9,9 +9,10 @@ use Growsurf\Campaign\Participant\FraudRiskLevel;
 use Growsurf\Campaign\Participant\ParticipantReward;
 use Growsurf\Campaign\Participant\ReferralSource;
 use Growsurf\Campaign\Participant\ReferralStatus;
+use Growsurf\Campaign\RewardGroupSource;
 use Growsurf\Core\Attributes\Optional;
 use Growsurf\Core\Attributes\Required;
-use Growsurf\Core\Concerns\SdkModel;
+use Growsurf\Core\Concerns\InitializesOptionalResponseFields;
 use Growsurf\Core\Contracts\BaseModel;
 use Growsurf\Core\Conversion\MapOf;
 
@@ -38,6 +39,8 @@ use Growsurf\Core\Conversion\MapOf;
  *   firstName?: string|null,
  *   fraudReasonCode?: string|null,
  *   fraudRiskLevel?: null|FraudRiskLevel|value-of<FraudRiskLevel>,
+ *   groupID?: string|null,
+ *   groupSource?: null|RewardGroupSource|value-of<RewardGroupSource>,
  *   impressionCount?: int|null,
  *   inviteCount?: int|null,
  *   ipAddress?: string|null,
@@ -60,6 +63,7 @@ use Growsurf\Core\Conversion\MapOf;
  *   referralSource?: null|ReferralSource|value-of<ReferralSource>,
  *   referralStatus?: null|ReferralStatus|value-of<ReferralStatus>,
  *   referredBy?: string|null,
+ *   referrer?: null,
  *   shareCount?: array<string,int>|null,
  *   uniqueImpressionCount?: int|null,
  *   unreadCommissionsCount?: int|null,
@@ -70,8 +74,8 @@ use Growsurf\Core\Conversion\MapOf;
  */
 final class Referrer implements BaseModel
 {
-    /** @use SdkModel<ReferrerShape> */
-    use SdkModel;
+    /** @use InitializesOptionalResponseFields<ReferrerShape> */
+    use InitializesOptionalResponseFields;
 
     #[Required]
     public string $id;
@@ -132,6 +136,20 @@ final class Referrer implements BaseModel
     /** @var value-of<FraudRiskLevel>|null $fraudRiskLevel */
     #[Optional(enum: FraudRiskLevel::class)]
     public ?string $fraudRiskLevel;
+
+    /**
+     * The participant's group (`grp_…`), or `null` for Default. Their new referrals earn this group's rewards.
+     */
+    #[Optional('groupId', nullable: true)]
+    public ?string $groupID;
+
+    /**
+     * How the participant got into their group. `null` when no group placement was ever made.
+     *
+     * @var value-of<RewardGroupSource>|null $groupSource
+     */
+    #[Optional(enum: RewardGroupSource::class, nullable: true)]
+    public ?string $groupSource;
 
     #[Optional]
     public ?int $impressionCount;
@@ -228,6 +246,10 @@ final class Referrer implements BaseModel
     #[Optional]
     public ?string $referredBy;
 
+    /** @var null $referrer REST includes only one level of referrer details. */
+    #[Optional(type: 'null', nullable: true)]
+    public mixed $referrer;
+
     /** @var array<string,int>|null $shareCount */
     #[Optional(map: 'int')]
     public ?array $shareCount;
@@ -299,6 +321,7 @@ final class Referrer implements BaseModel
      * @param array<string,int>|null $shareCount
      * @param list<string>|null $vanityKeys
      * @param Language|value-of<Language>|null $language
+     * @param RewardGroupSource|value-of<RewardGroupSource>|null $groupSource
      */
     public static function with(
         string $id,
@@ -345,6 +368,8 @@ final class Referrer implements BaseModel
         ?array $vanityKeys = null,
         Language|string|null $language = null,
         ?int $referralLeadQualifiedAt = null,
+        ?string $groupID = null,
+        RewardGroupSource|string|null $groupSource = null,
     ): self {
         $self = new self;
 
@@ -365,6 +390,8 @@ final class Referrer implements BaseModel
         null !== $firstName && $self['firstName'] = $firstName;
         null !== $fraudReasonCode && $self['fraudReasonCode'] = $fraudReasonCode;
         null !== $fraudRiskLevel && $self['fraudRiskLevel'] = $fraudRiskLevel;
+        null !== $groupID && $self['groupID'] = $groupID;
+        null !== $groupSource && $self['groupSource'] = $groupSource;
         null !== $impressionCount && $self['impressionCount'] = $impressionCount;
         null !== $inviteCount && $self['inviteCount'] = $inviteCount;
         null !== $ipAddress && $self['ipAddress'] = $ipAddress;
@@ -817,6 +844,30 @@ final class Referrer implements BaseModel
     {
         $self = clone $this;
         $self['vanityKeys'] = $vanityKeys;
+
+        return $self;
+    }
+
+    /**
+     * The participant's group (`grp_…`), or `null` for Default. Their new referrals earn this group's rewards.
+     */
+    public function withGroupID(?string $groupID): self
+    {
+        $self = clone $this;
+        $self['groupID'] = $groupID;
+
+        return $self;
+    }
+
+    /**
+     * How the participant got into their group. `null` when no group placement was ever made.
+     *
+     * @param RewardGroupSource|value-of<RewardGroupSource>|null $groupSource
+     */
+    public function withGroupSource(RewardGroupSource|string|null $groupSource): self
+    {
+        $self = clone $this;
+        $self['groupSource'] = $groupSource;
 
         return $self;
     }

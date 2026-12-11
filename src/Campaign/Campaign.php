@@ -9,7 +9,7 @@ use Growsurf\Campaign\Campaign\Status;
 use Growsurf\Campaign\Campaign\Type;
 use Growsurf\Core\Attributes\Optional;
 use Growsurf\Core\Attributes\Required;
-use Growsurf\Core\Concerns\SdkModel;
+use Growsurf\Core\Concerns\InitializesOptionalResponseFields;
 use Growsurf\Core\Contracts\BaseModel;
 
 /**
@@ -31,8 +31,8 @@ use Growsurf\Core\Contracts\BaseModel;
  */
 final class Campaign implements BaseModel
 {
-    /** @use SdkModel<CampaignShape> */
-    use SdkModel;
+    /** @use InitializesOptionalResponseFields<CampaignShape> */
+    use InitializesOptionalResponseFields;
 
     #[Required]
     public string $id;
@@ -67,7 +67,7 @@ final class Campaign implements BaseModel
     #[Required]
     public int $winnerCount;
 
-    #[Optional]
+    #[Optional(nullable: true)]
     public ?string $currencyISO;
 
     /**
@@ -239,7 +239,7 @@ final class Campaign implements BaseModel
         return $self;
     }
 
-    public function withCurrencyISO(string $currencyISO): self
+    public function withCurrencyISO(?string $currencyISO): self
     {
         $self = clone $this;
         $self['currencyISO'] = $currencyISO;

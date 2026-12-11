@@ -8,7 +8,7 @@ use Growsurf\Campaign\CampaignGetAnalyticsResponse\StatusCounts\CommissionStatus
 use Growsurf\Campaign\CampaignGetAnalyticsResponse\StatusCounts\PayoutStatus;
 use Growsurf\Campaign\CampaignGetAnalyticsResponse\StatusCounts\RewardStatus;
 use Growsurf\Core\Attributes\Optional;
-use Growsurf\Core\Concerns\SdkModel;
+use Growsurf\Core\Concerns\InitializesOptionalResponseFields;
 use Growsurf\Core\Contracts\BaseModel;
 
 /**
@@ -28,8 +28,8 @@ use Growsurf\Core\Contracts\BaseModel;
  */
 final class StatusCounts implements BaseModel
 {
-    /** @use SdkModel<StatusCountsShape> */
-    use SdkModel;
+    /** @use InitializesOptionalResponseFields<StatusCountsShape> */
+    use InitializesOptionalResponseFields;
 
     /**
      * Affiliate only. Participant counts keyed by affiliate status.

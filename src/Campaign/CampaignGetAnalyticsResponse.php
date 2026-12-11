@@ -11,7 +11,7 @@ use Growsurf\Campaign\CampaignGetAnalyticsResponse\Series;
 use Growsurf\Campaign\CampaignGetAnalyticsResponse\StatusCounts;
 use Growsurf\Core\Attributes\Optional;
 use Growsurf\Core\Attributes\Required;
-use Growsurf\Core\Concerns\SdkModel;
+use Growsurf\Core\Concerns\InitializesOptionalResponseFields;
 use Growsurf\Core\Contracts\BaseModel;
 use Growsurf\EmailAnalytics;
 
@@ -37,8 +37,8 @@ use Growsurf\EmailAnalytics;
  */
 final class CampaignGetAnalyticsResponse implements BaseModel
 {
-    /** @use SdkModel<CampaignGetAnalyticsResponseShape> */
-    use SdkModel;
+    /** @use InitializesOptionalResponseFields<CampaignGetAnalyticsResponseShape> */
+    use InitializesOptionalResponseFields;
 
     #[Required]
     public Analytics $analytics;

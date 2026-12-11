@@ -7,7 +7,7 @@ namespace Growsurf\Campaign\Participant\ParticipantBulkMoveResponse;
 use Growsurf\Campaign\Participant\ParticipantBulkMoveResponse\Result\Status;
 use Growsurf\Core\Attributes\Optional;
 use Growsurf\Core\Attributes\Required;
-use Growsurf\Core\Concerns\SdkModel;
+use Growsurf\Core\Concerns\InitializesOptionalResponseFields;
 use Growsurf\Core\Contracts\BaseModel;
 
 /**
@@ -22,8 +22,8 @@ use Growsurf\Core\Contracts\BaseModel;
  */
 final class Result implements BaseModel
 {
-    /** @use SdkModel<ResultShape> */
-    use SdkModel;
+    /** @use InitializesOptionalResponseFields<ResultShape> */
+    use InitializesOptionalResponseFields;
 
     /** The submitted participant ID or email address, echoed back as received. */
     #[Required]

@@ -9,7 +9,7 @@ use Growsurf\Campaign\Reward\LimitDuration;
 use Growsurf\Campaign\Reward\Type;
 use Growsurf\Core\Attributes\Optional;
 use Growsurf\Core\Attributes\Required;
-use Growsurf\Core\Concerns\SdkModel;
+use Growsurf\Core\Concerns\InitializesOptionalResponseFields;
 use Growsurf\Core\Contracts\BaseModel;
 
 /**
@@ -48,8 +48,8 @@ use Growsurf\Core\Contracts\BaseModel;
  */
 final class Reward implements BaseModel
 {
-    /** @use SdkModel<RewardShape> */
-    use SdkModel;
+    /** @use InitializesOptionalResponseFields<RewardShape> */
+    use InitializesOptionalResponseFields;
 
     /**
      * The unique identifier of the Campaign Reward. You can find this ID from *Program Editor > 1. Rewards* and clicking the reward.

@@ -10,7 +10,7 @@ use Growsurf\Campaign\Participant\Participant\Referrer;
 use Growsurf\Campaign\RewardGroupSource;
 use Growsurf\Core\Attributes\Optional;
 use Growsurf\Core\Attributes\Required;
-use Growsurf\Core\Concerns\SdkModel;
+use Growsurf\Core\Concerns\InitializesOptionalResponseFields;
 use Growsurf\Core\Contracts\BaseModel;
 use Growsurf\Core\Conversion\MapOf;
 
@@ -71,8 +71,8 @@ use Growsurf\Core\Conversion\MapOf;
  */
 final class Participant implements BaseModel
 {
-    /** @use SdkModel<ParticipantShape> */
-    use SdkModel;
+    /** @use InitializesOptionalResponseFields<ParticipantShape> */
+    use InitializesOptionalResponseFields;
 
     #[Required]
     public string $id;

@@ -20,6 +20,8 @@ use Growsurf\Campaign\ParticipantPayoutList;
 use Growsurf\Campaign\ReferralList;
 use Growsurf\Client;
 use Growsurf\Core\Util;
+use Http\Mock\Client as MockClient;
+use Nyholm\Psr7\Response;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -147,6 +149,30 @@ final class ParticipantTest extends TestCase
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
         $this->assertInstanceOf(ParticipantDeleteResponse::class, $result);
+    }
+
+    #[Test]
+    public function testBulkMoveReadsOmittedFieldsWithoutAddingThemToJSON(): void
+    {
+        $payload = [
+            'summary' => ['total' => 2, 'groupId' => null, 'movedCount' => 1, 'notFoundCount' => 1, 'duplicateCount' => 0, 'errorCount' => 0],
+            'results' => [
+                ['index' => 0, 'identifier' => 'p1', 'status' => 'MOVED', 'participantId' => 'p1', 'email' => null],
+                ['index' => 1, 'identifier' => 'p2', 'status' => 'NOT_FOUND', 'message' => 'No participant matches this id or email.'],
+            ],
+        ];
+        $json = json_encode($payload, JSON_THROW_ON_ERROR);
+        $transport = new MockClient;
+        $transport->addResponse(new Response(200, ['Content-Type' => 'application/json'], $json));
+        $client = new Client(apiKey: 'fixture', requestOptions: ['transporter' => $transport]);
+
+        $page = $client->campaign->participant->bulkMove('program', participants: ['p1', 'p2'], groupID: null);
+        [$moved, $missing] = $page->results;
+        $this->assertNull($moved->message);
+        $this->assertNull($moved->email);
+        $this->assertNull($missing->email);
+        $this->assertNull($missing->participantID);
+        $this->assertJsonStringEqualsJsonString($json, json_encode($page, JSON_THROW_ON_ERROR));
     }
 
     #[Test]
