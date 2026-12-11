@@ -15,7 +15,7 @@ use Growsurf\Core\Contracts\BaseModel;
  * @phpstan-type CommissionShape = array{
  *   id: string,
  *   amount: int|null,
- *   createdAt: int,
+ *   createdAt: int|null,
  *   currencyISO: string,
  *   event: CommissionEvent|value-of<CommissionEvent>,
  *   referredID: string,
@@ -47,8 +47,8 @@ final class Commission implements BaseModel
     #[Required]
     public ?int $amount;
 
-    #[Required]
-    public int $createdAt;
+    #[Required(nullable: true)]
+    public ?int $createdAt;
 
     #[Required]
     public string $currencyISO;
@@ -159,7 +159,7 @@ final class Commission implements BaseModel
     public static function with(
         string $id,
         ?int $amount,
-        int $createdAt,
+        ?int $createdAt,
         string $currencyISO,
         string $referredID,
         string $referrerID,
@@ -223,7 +223,7 @@ final class Commission implements BaseModel
         return $self;
     }
 
-    public function withCreatedAt(int $createdAt): self
+    public function withCreatedAt(?int $createdAt): self
     {
         $self = clone $this;
         $self['createdAt'] = $createdAt;

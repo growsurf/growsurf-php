@@ -13,11 +13,11 @@ use Growsurf\Core\Contracts\BaseModel;
 /**
  * @phpstan-type ReferralShape = array{
  *   id: string,
- *   createdAt: int,
+ *   createdAt: int|null,
  *   email: string,
  *   referralStatus: ReferralStatus|value-of<ReferralStatus>,
  *   referredBy: string,
- *   updatedAt: int,
+ *   updatedAt: int|null,
  *   firstName?: string|null,
  *   lastName?: string|null,
  *   referralCreditExpiredAt?: int|null,
@@ -32,8 +32,8 @@ final class Referral implements BaseModel
     #[Required]
     public string $id;
 
-    #[Required]
-    public int $createdAt;
+    #[Required(nullable: true)]
+    public ?int $createdAt;
 
     #[Required]
     public string $email;
@@ -45,8 +45,8 @@ final class Referral implements BaseModel
     #[Required]
     public string $referredBy;
 
-    #[Required]
-    public int $updatedAt;
+    #[Required(nullable: true)]
+    public ?int $updatedAt;
 
     #[Optional(nullable: true)]
     public ?string $firstName;
@@ -107,11 +107,11 @@ final class Referral implements BaseModel
      */
     public static function with(
         string $id,
-        int $createdAt,
+        ?int $createdAt,
         string $email,
         ReferralStatus|string $referralStatus,
         string $referredBy,
-        int $updatedAt,
+        ?int $updatedAt,
         ?string $firstName = null,
         ?string $lastName = null,
         ?int $referralCreditExpiredAt = null,
@@ -142,7 +142,7 @@ final class Referral implements BaseModel
         return $self;
     }
 
-    public function withCreatedAt(int $createdAt): self
+    public function withCreatedAt(?int $createdAt): self
     {
         $self = clone $this;
         $self['createdAt'] = $createdAt;
@@ -178,7 +178,7 @@ final class Referral implements BaseModel
         return $self;
     }
 
-    public function withUpdatedAt(int $updatedAt): self
+    public function withUpdatedAt(?int $updatedAt): self
     {
         $self = clone $this;
         $self['updatedAt'] = $updatedAt;

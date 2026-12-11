@@ -15,7 +15,7 @@ use Growsurf\Core\Contracts\BaseModel;
  *   id: string,
  *   amount: int,
  *   commissionIDs: list<string>,
- *   createdAt: int,
+ *   createdAt: int|null,
  *   currencyISO: string|null,
  *   participantID: string,
  *   status: Status|value-of<Status>,
@@ -46,8 +46,8 @@ final class Payout implements BaseModel
     #[Required('commissionIds', list: 'string')]
     public array $commissionIDs;
 
-    #[Required]
-    public int $createdAt;
+    #[Required(nullable: true)]
+    public ?int $createdAt;
 
     #[Required(nullable: true)]
     public ?string $currencyISO;
@@ -135,7 +135,7 @@ final class Payout implements BaseModel
         string $id,
         int $amount,
         array $commissionIDs,
-        int $createdAt,
+        ?int $createdAt,
         ?string $currencyISO,
         string $participantID,
         Status|string $status,
@@ -201,7 +201,7 @@ final class Payout implements BaseModel
         return $self;
     }
 
-    public function withCreatedAt(int $createdAt): self
+    public function withCreatedAt(?int $createdAt): self
     {
         $self = clone $this;
         $self['createdAt'] = $createdAt;
