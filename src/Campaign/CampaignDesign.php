@@ -7,6 +7,10 @@ namespace Growsurf\Campaign;
 /**
  * Public array shapes for a program's open Design configuration.
  *
+ * `referredExperience.offerPopupFields` replaces all visible Claim Offer fields. Send 1–53 fields
+ * in display order. Include exactly one required `email` field. Use `text` for `email`, `firstName`,
+ * and `lastName`.
+ *
  * `resources` controls participant presentation. Resource items and their order use the Program
  * Resources service. `widget` is the website widget shown in a corner of your own site, with its
  * colors under `theme.widget`; both of its audience switches start off, so a program shows nothing
@@ -32,6 +36,15 @@ namespace Growsurf\Campaign;
  *   icon?: CampaignDesignResourcesIconShape,
  *   emptyStateGraphic?: array{type?: 'DEFAULT'|'IMAGE'|'NONE', key?: 'SOFT_DISC'|'DASHED_RING'|'GHOST_ROWS'|'CARD_STACK'|'DOT_FIELD'|'HALO', imageUrl?: string|null}
  * }
+ * @phpstan-type CampaignDesignOfferPopupFieldShape = array{
+ *   key: string,
+ *   type: 'text'|'textarea'|'number'|'dropdown'|'radio'|'checkbox',
+ *   label: string,
+ *   isRequired: bool,
+ *   title?: string,
+ *   placeholder?: string,
+ *   options?: list<string>
+ * }
  * @phpstan-type CampaignDesignReferredExperienceShape = array{
  *   isOfferPopupEnabled?: bool,
  *   offerPopupTitle?: string|null,
@@ -49,6 +62,7 @@ namespace Growsurf\Campaign;
  *   offerPopupSecondaryLinkUrl?: string|null,
  *   isOfferPopupOverlayDimmed?: bool,
  *   offerPopupEmailPlaceholder?: string|null,
+ *   offerPopupFields?: non-empty-list<CampaignDesignOfferPopupFieldShape>,
  *   offerPopupPromoCodeCopyLabel?: string|null,
  *   offerPopupSubmitError?: string|null,
  *   offerPageDescription?: string,
