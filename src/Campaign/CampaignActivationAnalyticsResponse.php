@@ -25,6 +25,7 @@ final class CampaignActivationAnalyticsResponse implements BaseModel
     #[Required]
     public int $metricContractVersion;
 
+    /** @var 'REFERRAL'|'AFFILIATE' */
     #[Required(enum: Type::class)]
     public string $programType;
 
