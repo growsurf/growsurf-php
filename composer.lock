@@ -824,22 +824,22 @@
     },
     {
       "name": "guzzlehttp/guzzle",
-      "version": "7.15.3",
+      "version": "7.19.2",
       "source": {
         "type": "git",
         "url": "https://github.com/guzzle/guzzle.git",
-        "reference": "ae311b8f045ea93ce7b1c9cdb7cec06c53f944bc"
+        "reference": "aa93127dc199759e92aaba876cea19f9d1631fd7"
       },
       "dist": {
         "type": "zip",
-        "url": "https://api.github.com/repos/guzzle/guzzle/zipball/ae311b8f045ea93ce7b1c9cdb7cec06c53f944bc",
-        "reference": "ae311b8f045ea93ce7b1c9cdb7cec06c53f944bc",
+        "url": "https://api.github.com/repos/guzzle/guzzle/zipball/aa93127dc199759e92aaba876cea19f9d1631fd7",
+        "reference": "aa93127dc199759e92aaba876cea19f9d1631fd7",
         "shasum": ""
       },
       "require": {
         "ext-json": "*",
-        "guzzlehttp/promises": "^2.5.2",
-        "guzzlehttp/psr7": "^2.13",
+        "guzzlehttp/promises": "^2.6.5",
+        "guzzlehttp/psr7": "^2.13.9",
         "php": "^7.2.5 || ^8.0",
         "psr/http-client": "^1.0",
         "symfony/deprecation-contracts": "^2.5 || ^3.0",
@@ -852,7 +852,7 @@
         "bamarni/composer-bin-plugin": "^1.8.2",
         "ext-curl": "*",
         "guzzle/client-integration-tests": "3.0.3",
-        "guzzlehttp/test-server": "^0.7",
+        "guzzlehttp/test-server": "^0.8",
         "php-http/message-factory": "^1.1",
         "phpunit/phpunit": "^8.5.52 || ^9.6.34",
         "psr/log": "^1.1 || ^2.0 || ^3.0"
@@ -932,7 +932,7 @@
       ],
       "support": {
         "issues": "https://github.com/guzzle/guzzle/issues",
-        "source": "https://github.com/guzzle/guzzle/tree/7.15.3"
+        "source": "https://github.com/guzzle/guzzle/tree/7.19.2"
       },
       "funding": [
         {
@@ -948,20 +948,20 @@
           "type": "tidelift"
         }
       ],
-      "time": "2026-08-05T19:48:21+00:00"
+      "time": "2026-12-26T16:10:38+00:00"
     },
     {
       "name": "guzzlehttp/promises",
-      "version": "2.5.2",
+      "version": "2.6.5",
       "source": {
         "type": "git",
         "url": "https://github.com/guzzle/promises.git",
-        "reference": "2823687acff28b2dbe67b2508a6b300e2c3fa4ce"
+        "reference": "293a170c8f93052adda4a6b96d56f50e434fa36e"
       },
       "dist": {
         "type": "zip",
-        "url": "https://api.github.com/repos/guzzle/promises/zipball/2823687acff28b2dbe67b2508a6b300e2c3fa4ce",
-        "reference": "2823687acff28b2dbe67b2508a6b300e2c3fa4ce",
+        "url": "https://api.github.com/repos/guzzle/promises/zipball/293a170c8f93052adda4a6b96d56f50e434fa36e",
+        "reference": "293a170c8f93052adda4a6b96d56f50e434fa36e",
         "shasum": ""
       },
       "require": {
@@ -1016,7 +1016,7 @@
       ],
       "support": {
         "issues": "https://github.com/guzzle/promises/issues",
-        "source": "https://github.com/guzzle/promises/tree/2.5.2"
+        "source": "https://github.com/guzzle/promises/tree/2.6.5"
       },
       "funding": [
         {
@@ -1032,20 +1032,20 @@
           "type": "tidelift"
         }
       ],
-      "time": "2026-08-05T19:30:54+00:00"
+      "time": "2026-12-26T16:04:05+00:00"
     },
     {
       "name": "guzzlehttp/psr7",
-      "version": "2.13.0",
+      "version": "2.13.9",
       "source": {
         "type": "git",
         "url": "https://github.com/guzzle/psr7.git",
-        "reference": "dad89620b7a6edb60c15858442eb2e408b45d8f4"
+        "reference": "028e99fa327daac5d032c42c70d2f2c3eee69886"
       },
       "dist": {
         "type": "zip",
-        "url": "https://api.github.com/repos/guzzle/psr7/zipball/dad89620b7a6edb60c15858442eb2e408b45d8f4",
-        "reference": "dad89620b7a6edb60c15858442eb2e408b45d8f4",
+        "url": "https://api.github.com/repos/guzzle/psr7/zipball/028e99fa327daac5d032c42c70d2f2c3eee69886",
+        "reference": "028e99fa327daac5d032c42c70d2f2c3eee69886",
         "shasum": ""
       },
       "require": {
@@ -1135,7 +1135,7 @@
       ],
       "support": {
         "issues": "https://github.com/guzzle/psr7/issues",
-        "source": "https://github.com/guzzle/psr7/tree/2.13.0"
+        "source": "https://github.com/guzzle/psr7/tree/2.13.9"
       },
       "funding": [
         {
@@ -1151,7 +1151,7 @@
           "type": "tidelift"
         }
       ],
-      "time": "2026-07-16T22:23:49+00:00"
+      "time": "2026-12-26T16:05:29+00:00"
     },
     {
       "name": "myclabs/deep-copy",
@@ -1468,33 +1468,33 @@
     },
     {
       "name": "php-http/client-common",
-      "version": "2.7.3",
+      "version": "2.8.1",
       "source": {
         "type": "git",
         "url": "https://github.com/php-http/client-common.git",
-        "reference": "dcc6de29c90dd74faab55f71b79d89409c4bf0c1"
+        "reference": "eb249c9e6bedc8fbcb275cf78df0dc6c0f6f0cd6"
       },
       "dist": {
         "type": "zip",
-        "url": "https://api.github.com/repos/php-http/client-common/zipball/dcc6de29c90dd74faab55f71b79d89409c4bf0c1",
-        "reference": "dcc6de29c90dd74faab55f71b79d89409c4bf0c1",
+        "url": "https://api.github.com/repos/php-http/client-common/zipball/eb249c9e6bedc8fbcb275cf78df0dc6c0f6f0cd6",
+        "reference": "eb249c9e6bedc8fbcb275cf78df0dc6c0f6f0cd6",
         "shasum": ""
       },
       "require": {
-        "php": "^7.1 || ^8.0",
-        "php-http/httplug": "^2.0",
-        "php-http/message": "^1.6",
+        "php": "^8.1",
+        "php-http/httplug": "^2.4",
+        "php-http/message": "^1.15",
         "psr/http-client": "^1.0",
         "psr/http-factory": "^1.0",
-        "psr/http-message": "^1.0 || ^2.0",
-        "symfony/options-resolver": "~4.0.15 || ~4.1.9 || ^4.2.1 || ^5.0 || ^6.0 || ^7.0 || ^8.0",
-        "symfony/polyfill-php80": "^1.17"
+        "psr/http-message": "^2.0",
+        "symfony/options-resolver": "^5.4 || ^6.0 || ^7.0 || ^8.0"
       },
       "require-dev": {
-        "doctrine/instantiator": "^1.1",
-        "guzzlehttp/psr7": "^1.4",
-        "nyholm/psr7": "^1.2",
-        "phpunit/phpunit": "^7.5.20 || ^8.5.33 || ^9.6.7"
+        "guzzlehttp/psr7": "^2.6 || ^3.0",
+        "nyholm/psr7": "^1.8",
+        "phpspec/prophecy": "^1.18",
+        "phpspec/prophecy-phpunit": "^2.1",
+        "phpunit/phpunit": "^10.5.8"
       },
       "suggest": {
         "ext-json": "To detect JSON responses with the ContentTypePlugin",
@@ -1529,9 +1529,9 @@
       ],
       "support": {
         "issues": "https://github.com/php-http/client-common/issues",
-        "source": "https://github.com/php-http/client-common/tree/2.7.3"
+        "source": "https://github.com/php-http/client-common/tree/2.8.1"
       },
-      "time": "2025-11-29T19:12:34+00:00"
+      "time": "2026-12-28T11:20:24+00:00"
     },
     {
       "name": "php-http/httplug",
@@ -1592,16 +1592,16 @@
     },
     {
       "name": "php-http/message",
-      "version": "1.16.2",
+      "version": "1.17.0",
       "source": {
         "type": "git",
         "url": "https://github.com/php-http/message.git",
-        "reference": "06dd5e8562f84e641bf929bfe699ee0f5ce8080a"
+        "reference": "580b25e3f0f5485960264d903a2b850e7808b2b2"
       },
       "dist": {
         "type": "zip",
-        "url": "https://api.github.com/repos/php-http/message/zipball/06dd5e8562f84e641bf929bfe699ee0f5ce8080a",
-        "reference": "06dd5e8562f84e641bf929bfe699ee0f5ce8080a",
+        "url": "https://api.github.com/repos/php-http/message/zipball/580b25e3f0f5485960264d903a2b850e7808b2b2",
+        "reference": "580b25e3f0f5485960264d903a2b850e7808b2b2",
         "shasum": ""
       },
       "require": {
@@ -1618,7 +1618,7 @@
         "guzzlehttp/psr7": "^1.0 || ^2.0",
         "laminas/laminas-diactoros": "^2.0 || ^3.0",
         "php-http/message-factory": "^1.0.2",
-        "phpspec/phpspec": "^5.1 || ^6.3 || ^7.1",
+        "phpunit/phpunit": "^8.5.40 || ^9.6.22 || ^10.5.45 || ^11.5.20 || ^12.4 || ^13.0",
         "slim/slim": "^3.0"
       },
       "suggest": {
@@ -1655,9 +1655,9 @@
       ],
       "support": {
         "issues": "https://github.com/php-http/message/issues",
-        "source": "https://github.com/php-http/message/tree/1.16.2"
+        "source": "https://github.com/php-http/message/tree/2.17.0"
       },
-      "time": "2024-10-02T11:34:13+00:00"
+      "time": "2026-12-28T11:27:10+00:00"
     },
     {
       "name": "php-http/mock-client",
@@ -4561,16 +4561,16 @@
     },
     {
       "name": "symfony/http-client",
-      "version": "v6.4.51",
+      "version": "v6.4.53",
       "source": {
         "type": "git",
         "url": "https://github.com/symfony/http-client.git",
-        "reference": "cf0af7e7152a11c4ce725a3717dc62f9df3dbb9f"
+        "reference": "27268e7e681df116a2b6a314855838a9c5491de0"
       },
       "dist": {
         "type": "zip",
-        "url": "https://api.github.com/repos/symfony/http-client/zipball/cf0af7e7152a11c4ce725a3717dc62f9df3dbb9f",
-        "reference": "cf0af7e7152a11c4ce725a3717dc62f9df3dbb9f",
+        "url": "https://api.github.com/repos/symfony/http-client/zipball/27268e7e681df116a2b6a314855838a9c5491de0",
+        "reference": "27268e7e681df116a2b6a314855838a9c5491de0",
         "shasum": ""
       },
       "require": {
@@ -4597,6 +4597,7 @@
         "amphp/http-tunnel": "^1.0",
         "amphp/socket": "^1.1",
         "guzzlehttp/promises": "^1.4|^2.0",
+        "kelunik/certificate": "^1.1.3",
         "nyholm/psr7": "^1.0",
         "php-http/httplug": "^1.0|^2.0",
         "psr/http-client": "^1.0",
@@ -4636,7 +4637,7 @@
         "http"
       ],
       "support": {
-        "source": "https://github.com/symfony/http-client/tree/v6.4.51"
+        "source": "https://github.com/symfony/http-client/tree/v6.4.53"
       },
       "funding": [
         {
@@ -4656,7 +4657,7 @@
           "type": "tidelift"
         }
       ],
-      "time": "2026-11-25T07:24:05+00:00"
+      "time": "2026-12-16T06:59:51+00:00"
     },
     {
       "name": "symfony/http-client-contracts",
