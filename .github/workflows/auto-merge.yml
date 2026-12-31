@@ -3,7 +3,7 @@ name: Enable auto-merge
 # Set AUTO_MERGE_READY only after main requires PR review and CI checks.
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize, ready_for_review]
     branches: [main]
 
@@ -20,7 +20,7 @@ jobs:
       !github.event.pull_request.draft
     runs-on: ubuntu-latest
     steps:
-      # This privileged event never checks out or runs pull request code.
+      # Keep the release token isolated from code in the pull request.
       - name: Enable merge after required checks and review
         env:
           # A merge made with GITHUB_TOKEN does not trigger other workflows, so a
@@ -28,4 +28,5 @@ jobs:
           GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: gh pr merge "$PR_NUMBER" --repo "$GH_REPO" --auto --merge
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: gh pr merge "$PR_NUMBER" --repo "$GH_REPO" --match-head-commit "$HEAD_SHA" --auto --merge
